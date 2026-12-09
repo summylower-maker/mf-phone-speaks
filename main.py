@@ -15,6 +15,8 @@ def paths():
 
 def main():
     src, dst = paths()
+    if os.path.getsize(src) == 0:
+        raise ValueError("entry.txt is empty, nothing to submit")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
 
